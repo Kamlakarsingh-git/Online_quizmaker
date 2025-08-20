@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Quiz Maker - CodSoft</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            text-align: center;
+        }
+        .quiz-container {
+            background: white;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+        .question {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        .options button {
+            display: block;
+            width: 100%;
+            margin: 5px 0;
+            padding: 10px;
+            border: none;
+            background: #3498db;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .options button:hover {
+            background: #2980b9;
+        }
+        #score {
+            font-size: 22px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h2>CodSoft Online Quiz</h2>
+    <div id="quiz">
+        <div class="question" id="question"></div>
+        <div class="options" id="options"></div>
+    </div>
+    <div id="score"></div>
+    <collection id="nextBtn" style="display:none;">Next</collection>>
+</div>
+
+<script>
+const quizData = [
+    {
+        question: "Which language is used for web development?",
+        options: ["Python", "HTML", "C++", "Java"],
+        answer: "HTML"
+    },
+    {
+        question: "What does CSS stand for?",
+        options: ["Cascading Style Sheets", "Creative Style System", "Computer Style Syntax", "Color Style Sheet"],
+        answer: "Cascading Style Sheets"
+    },
+    {
+        question: "Which company developed Java?",
+        options: ["Sun Microsystems", "Microsoft", "Google", "IBM"],
+        answer: "Sun Microsystems"
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion() {
+    document.getElementById("nextBtn").style.display = "none";
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    optionsEl.innerHTML = "";
+    questionEl.textContent = quizData[currentQuestion].question;
+
+    quizData[currentQuestion].options.forEach(option => {
+        const button = document.createElement("button");
+        button.textContent = option;
+        button.onclick = () => checkAnswer(option);
+        optionsEl.appendChild(button);
+    });
+}
+
+function checkAnswer(selected) {
+    const correct = quizData[currentQuestion].answer;
+    if (selected === correct) {
+        score++;
+    }
+    document.getElementById("nextBtn").style.display = "block";
+}
+
+document.getElementById("nextBtn").addEventListener("click", () => {
+    currentQuestion++;
+    if (currentQuestion < quizData.length) {
+        loadQuestion();
+    } else {
+        document.getElementById("quiz").innerHTML = "";
+        document.getElementById("score").textContent = `Your Score: ${score} / ${quizData.length}`;
+    }
+});
+
+loadQuestion();
+</script>
+
+</body>
+</html>
